@@ -11,8 +11,19 @@ $pdo=db_connect('money');
 
 //$row=find('transactions',['title'=>'朋友聚餐']);
 //dd($row);
+//del('transactions',['type'=>'transfer']);
 
-del('transactions',['type'=>'transfer']);
+/* $data=['txn_at'=>'2026-12-08 15:11:00',
+'type'=>'expense',
+'amount'=>'560',
+'account'=>'悠遊卡',
+'to_account'=>'',
+'category'=>'4',
+'store'=>'11',
+'title'=>'隨便買買',
+'note'=>'亂測']; */
+
+/* insert('transactions',$data); */
 
 function db_connect($dbname){
     return new PDO("mysql:host=localhost;charset=utf8;dbname=$dbname",'root');
@@ -136,9 +147,25 @@ function del($table,...$arg){
 
 
 
+
 //向指定的單一資料表，新增資料
+function insert($table,$array){
+    global $pdo;
+    $sql="INSERT INTO $table ";
+    $cols=array_keys($array);
+    $sql.="(`".join("`, `",$cols)."`)";
+    $sql.=" VALUES('".join("', '",$array)."') ";
+    echo $sql;
+    $pdo->exec($sql);
+}
+
+
+
 
 //從指定的單一資料表中,依SQL語法字串進行資料表存取
+
+
+
 
 
 function dd($array){
