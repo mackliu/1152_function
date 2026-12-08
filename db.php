@@ -9,8 +9,10 @@ $pdo=db_connect('money');
 //$rows=all("transactions");
 //dd($rows3);
 
-$row=find('transactions',['title'=>'朋友聚餐']);
-dd($row);
+//$row=find('transactions',['title'=>'朋友聚餐']);
+//dd($row);
+
+update('transactions',['amount'=>100,'title'=>'排骨便當','id'=>3]);
 
 function db_connect($dbname){
     return new PDO("mysql:host=localhost;charset=utf8;dbname=$dbname",'root');
@@ -92,7 +94,23 @@ function find($table,...$arg){
 
 //從指定的單一資料表中,依條件組合SQL語法字串,更新單筆資料
 //從指定的單一資料表中,依條件組合SQL語法字串,更新多筆資料
+function update($table,...$arg){
+    global $pdo;
+    $sql="UPDATE $table SET ";
+    if(is_array($arg[0])){
+        $id=$arg[0]['id'];
+        unset($arg[0]['id']);
+        foreach($arg[0] as $key => $value){
+            $tmp[]="`$key` = '$value'";
+        }
+        $sql .= join(", ",$tmp);
+    }
 
+    $sql .= " WHERE `id`='$id'";
+    //echo $sql;
+
+    return $pdo->exec($sql);
+}
 
 //從指定的單一資料表中,依條件組合SQL語法字串,刪除單筆資料
 //從指定的單一資料表中,依條件組合SQL語法字串,刪除多筆資料
