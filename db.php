@@ -4,8 +4,13 @@ $pdo=db_connect('money');
 
 //$rows=all('poll_options');
 //dd($rows);
-$rows=all("transactions"," LIMIT 10");
-dd($rows);
+//$rows3=all("transactions",['type'=>'income','account'=>4]," ORDER BY amount desc");
+//$rows2=all("transactions",['type'=>'income','account'=>4]);
+//$rows=all("transactions");
+//dd($rows3);
+
+$row=find('transactions',['title'=>'朋友聚餐']);
+dd($row);
 
 function db_connect($dbname){
     return new PDO("mysql:host=localhost;charset=utf8;dbname=$dbname",'root');
@@ -13,7 +18,7 @@ function db_connect($dbname){
 
 //從指定的單一資料表中,依條件組合SQL語法字串,撈取多筆資料
 
-function all($table,$where="",$arg=""){
+/* function all($table,$where="",$arg=""){
     global $pdo;
     $sql="SELECT * FROM $table ";
 
@@ -33,14 +38,56 @@ function all($table,$where="",$arg=""){
     }
      echo $sql;
      return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+} */
+
+
+function all($table,...$arg){
+    global $pdo;
+    $sql="SELECT * FROM $table ";
+    if(isset($arg[0])){
+        if(is_array($arg[0])){
+            foreach($arg[0] as $key => $value){
+                   $tmp[]="`$key`='$value'";
+            }
+            $sql .= " WHERE " . join(" AND ",$tmp);
+    
+        }else{
+            //假設where 不是陣列,那就必然是字串
+            $sql .= $arg[0];
+        }
+    }
+        
+    if(isset($arg[1])){
+        $sql .= $arg[1];
+    }
+     //echo $sql;
+     return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 }
 
 
 //從指定的單一資料表中,依條件組合SQL語法字串,撈取單筆資料
-function find(){
+function find($table,...$arg){
+    global $pdo;
+    $sql="SELECT * FROM $table ";
+    if(isset($arg[0])){
+        if(is_array($arg[0])){
+            foreach($arg[0] as $key => $value){
+                   $tmp[]="`$key`='$value'";
+            }
+            $sql .= " WHERE " . join(" AND ",$tmp);
+    
+        }else{
+            //假設where 不是陣列,那就必然是字串
+            $sql .= " WHERE `id`='$arg[0]'";
+        }
+    }
+        
+    if(isset($arg[1])){
+        $sql .= $arg[1];
+    }
 
-
-   // return $pdo->query($sql)->fetch(PDO::FETCH_ASSOC);
+    echo $sql;
+   return $pdo->query($sql)->fetch(PDO::FETCH_ASSOC);
 }
 
 //從指定的單一資料表中,依條件組合SQL語法字串,更新單筆資料
@@ -50,6 +97,8 @@ function find(){
 //從指定的單一資料表中,依條件組合SQL語法字串,刪除單筆資料
 //從指定的單一資料表中,依條件組合SQL語法字串,刪除多筆資料
 
+
+//向指定的單一資料表，新增資料
 
 //從指定的單一資料表中,依SQL語法字串進行資料表存取
 

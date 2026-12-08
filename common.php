@@ -1,13 +1,23 @@
 <?php 
 
-function add($a,$b){
+/* function add($a,$b){
    //$ans=$a+$b;
    //echo $ans;
 
    return $a+$b;
 
-}
+} */
+function add(...$arg){
+   //$ans=$a+$b;
+   //echo $ans;'
+   $sum=0;
+    foreach($arg as $value){
+        $sum += $value;
+    }
 
+   return $sum;
+
+}
 function stars($shape="正三角形",$size){
     switch($shape){
         case 1:  //正三角形
