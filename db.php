@@ -25,6 +25,9 @@ $pdo=db_connect('money');
 
 /* insert('transactions',$data); */
 
+$rows=q("SELECT `id`,`type`,`amount`,`title` FROM `transactions` WHERE `amount` > 500");
+dd($rows);
+
 function db_connect($dbname){
     return new PDO("mysql:host=localhost;charset=utf8;dbname=$dbname",'root');
 }
@@ -163,7 +166,11 @@ function insert($table,$array){
 
 
 //從指定的單一資料表中,依SQL語法字串進行資料表存取
+function q($sql){
+    global $pdo;
 
+    return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+}
 
 
 
