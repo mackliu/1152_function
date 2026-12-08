@@ -12,7 +12,7 @@ $pdo=db_connect('money');
 //$row=find('transactions',['title'=>'朋友聚餐']);
 //dd($row);
 
-update('transactions',['amount'=>100,'title'=>'排骨便當','id'=>3]);
+del('transactions',['type'=>'transfer']);
 
 function db_connect($dbname){
     return new PDO("mysql:host=localhost;charset=utf8;dbname=$dbname",'root');
@@ -114,6 +114,26 @@ function update($table,...$arg){
 
 //從指定的單一資料表中,依條件組合SQL語法字串,刪除單筆資料
 //從指定的單一資料表中,依條件組合SQL語法字串,刪除多筆資料
+function del($table,...$arg){
+    global $pdo;
+    $sql="DELETE FROM $table ";
+    if(isset($arg[0])){
+        if(is_array($arg[0])){
+            foreach($arg[0] as $key => $value){
+                   $tmp[]="`$key`='$value'";
+            }
+            $sql .= " WHERE " . join(" AND ",$tmp);
+    
+        }else{
+            //假設where 不是陣列,那就必然是字串
+            $sql .= " WHERE `id`='$arg[0]'";
+        }
+    }
+    echo $sql;
+   return $pdo->exec($sql);
+}
+
+
 
 
 //向指定的單一資料表，新增資料
