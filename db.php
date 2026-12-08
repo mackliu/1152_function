@@ -4,7 +4,7 @@ $pdo=db_connect('money');
 
 //$rows=all('poll_options');
 //dd($rows);
-$rows=all("transactions",['type'=>'income','account'=>4]," ORDER BY `amount` DESC");
+$rows=all("transactions"," LIMIT 10");
 dd($rows);
 
 function db_connect($dbname){
@@ -13,7 +13,7 @@ function db_connect($dbname){
 
 //從指定的單一資料表中,依條件組合SQL語法字串,撈取多筆資料
 
-function all($table,$where,$arg){
+function all($table,$where="",$arg=""){
     global $pdo;
     $sql="SELECT * FROM $table ";
 
